@@ -15,15 +15,15 @@ def load_model():
     
     Returns:
         scaler: The MinMaxScaler fitted ONLY on training data (preventing leakage).
-        model_rf: The Hyperparameter-Tuned Random Forest model.
+        model_xgb: The Hyperparameter-Tuned XGBoost model.
     """
     # Load the pre-fitted scaler
     scaler = joblib.load("models/scaler.joblib")
     
     # Load the best-performing model found during Hyperparameter Tuning
-    model_rf = joblib.load("models/model_hp_tune.joblib")
+    model_xgb = joblib.load("models/model_hp_tune.joblib")
     
-    return scaler, model_rf
+    return scaler, model_xgb
 
 def predict(model, scaler, input_data):
     """
