@@ -2,7 +2,7 @@
 Project: Diabetes Prediction Dashboard (Fine-Tuned Version)
 Author: Silvio Christian, Joe
 Description:
-    Streamlit-based frontend that serves the Robust Random Forest model.
+    Streamlit-based frontend that serves the Fine-Tuned XGBoost model.
     Allows users to input health data and get real-time predictions.
 """
 
@@ -15,7 +15,7 @@ from preprocess import preprocess_input
 # 1. Initialization
 # ==========================================
 # Load the Fine-Tuned Model and Scaler artifacts
-scaler, model_rf = load_model()
+scaler, model_xgb = load_model()
 
 # Configure page settings
 st.set_page_config(page_title="Diabetes Prediction", page_icon="🩺", layout="centered")
@@ -54,7 +54,7 @@ if submitted:
   input_value = preprocess_input(pregnancies, glucose, blood_pressure, skin_thickness, insulin, bmi, dpf, age)
   
   # Run prediction using the loaded artifacts
-  prediction, conf = predict(model_rf, scaler, input_value)
+  prediction, conf = predict(model_xgb, scaler, input_value)
   
   # ==========================================
   # 5. Display Results
