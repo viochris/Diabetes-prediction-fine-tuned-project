@@ -1,4 +1,4 @@
-# 🩺 Diabetes Prediction with Recall-Tuned XGBoost, SMOTE & Streamlit
+# 🩺 Diabetes Prediction: Fine-Tuned Recall with XGBoost, SMOTE & Streamlit
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white)
 ![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.4.2-F7931E?style=flat&logo=scikit-learn&logoColor=white)
@@ -15,7 +15,7 @@ This repository predicts whether a patient is likely to have diabetes from eight
 
 The notebook covers the full pipeline in one place. It runs exploratory data analysis, invalid-zero cleaning, a stratified train and test split, feature scaling, SMOTE oversampling, a 6-model classification benchmark under 5-fold cross-validation, a `GridSearchCV` search over 216 XGBoost configurations optimized for recall, and a final evaluation on the test set. The scaler and tuned model are then saved and reused by the app.
 
-The underlying data is the [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) from Kaggle. For a study that replicates a paper's methodology for academic comparison, see the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-project).
+The underlying data is the [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) from Kaggle. For a study that replicates a paper's methodology for academic comparison, see the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-paper-replication).
 
 > **Note:** This is an educational and portfolio project. It is not a medical device and must not be used for diagnosis or treatment decisions.
 
