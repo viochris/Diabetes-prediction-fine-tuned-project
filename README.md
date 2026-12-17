@@ -15,7 +15,7 @@ This repository predicts whether a patient is likely to have diabetes from eight
 
 The notebook covers the full pipeline in one place. It runs exploratory data analysis, invalid-zero cleaning, a stratified train and test split, feature scaling, SMOTE oversampling, a 6-model classification benchmark under 5-fold cross-validation, a `GridSearchCV` search over 216 XGBoost configurations optimized for recall, and a final evaluation on the test set. The scaler and tuned model are then saved and reused by the app.
 
-The underlying data is the [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) from Kaggle. For a study that replicates a paper's methodology for academic comparison, see the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-paper-replication).
+The data is the Pima Indians Diabetes Database, originally from the National Institute of Diabetes and Digestive and Kidney Diseases and shared through the UCI Machine Learning Repository. This project uses the [Kaggle copy by mragpavank](https://www.kaggle.com/datasets/mragpavank/diabetes). The notebook is also published on Kaggle: **[Open the notebook](https://www.kaggle.com/code/viochristian/ml-prediction-diabetic-fine-tune-code)** For a study that replicates a paper's methodology for academic comparison, see the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-paper-replication).
 
 > **Note:** This is an educational and portfolio project. It is not a medical device and must not be used for diagnosis or treatment decisions.
 
@@ -51,7 +51,7 @@ Diabetes screening is not an ordinary classification task. The two types of mist
 
 | Layer | Tool | Role |
 | :--- | :--- | :--- |
-| **Data source** | [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) | 768 records with 8 features and 1 binary target |
+| **Data source** | [Pima Indians Diabetes Database](https://www.kaggle.com/datasets/mragpavank/diabetes) | 768 records with 8 features and 1 binary target |
 | **Data processing** | Pandas, NumPy | Loading, cleaning, and imputation |
 | **Visualization** | Matplotlib, Seaborn | EDA plots and confusion matrices |
 | **Preprocessing** | `MinMaxScaler` | Scales features, fitted on training data only |
@@ -70,21 +70,21 @@ Diabetes screening is not an ordinary classification task. The two types of mist
 
 | Model | Mean Accuracy | Std |
 | :--- | :---: | :---: |
-| **Random Forest** | **0.8213** | 0.0222 |
+| **Random Forest** | **0.8100** | 0.0222 |
 | XGBoost | 0.7938 | 0.0304 |
 | K-Nearest Neighbors | 0.7887 | 0.0283 |
+| Decision Tree | 0.7500 | 0.0177 |
 | Logistic Regression | 0.7375 | 0.0280 |
-| Decision Tree | 0.7300 | 0.0266 |
 | Naive Bayes | 0.7263 | 0.0191 |
 
-These scores come from SMOTE-resampled training data. The three strongest models were then checked on the test set.
+These scores come from SMOTE-resampled training data. Random Forest and Decision Tree have no fixed random seed in this benchmark, so their scores vary slightly between runs. The three strongest models were then checked on the test set.
 
 ### 🔎 Top Three on the Test Set (n=154, Macro Average)
 
 | Model | Accuracy | Recall | Precision |
 | :--- | :---: | :---: | :---: |
 | **XGBoost (default)** | **75.97%** | **73%** | **74%** |
-| Random Forest | 73.38% | 72% | 71% |
+| Random Forest | 74.03% | 73% | 72% |
 | K-Nearest Neighbors | 70.13% | 71% | 69% |
 
 Random Forest led in cross-validation, but XGBoost performed better on the test set, so XGBoost was carried into tuning.
@@ -205,7 +205,12 @@ flowchart TD
 * **Python** 3.10 to 3.12
 * **Package Manager** pip
 
-### 🚀 Run It Locally
+### 🅰️ Run It on Kaggle (No Local Setup Needed)
+Open the published notebook, where the dataset is read from `/kaggle/input/datasets/mragpavank/diabetes/diabetes.csv`.
+
+**[Open the notebook on Kaggle](https://www.kaggle.com/code/viochristian/ml-prediction-diabetic-fine-tune-code)**
+
+### 🅱️ Run It Locally
 
 #### 1. Clone the Repository
 ```bash
@@ -238,7 +243,7 @@ streamlit run app/app.py
 Then open `http://localhost:8501`.
 
 #### 5. Run the Notebook (Optional)
-Download the dataset from Kaggle and change the path `/kaggle/input/pima-indians-diabetes-database/diabetes.csv` in the notebook to your local file.
+Download the dataset from Kaggle and change the path `/kaggle/input/datasets/mragpavank/diabetes/diabetes.csv` in the notebook to your local file.
 ```bash
 jupyter notebook notebooks/ml-prediction-diabetic-fine-tune-code.ipynb
 ```
