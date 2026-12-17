@@ -70,24 +70,24 @@ Diabetes screening is not an ordinary classification task. The two types of mist
 
 | Model | Mean Accuracy | Std |
 | :--- | :---: | :---: |
-| **Random Forest** | **0.8100** | 0.0222 |
+| **Random Forest** | **0.8225** | 0.0161 |
 | XGBoost | 0.7938 | 0.0304 |
 | K-Nearest Neighbors | 0.7887 | 0.0283 |
-| Decision Tree | 0.7500 | 0.0177 |
 | Logistic Regression | 0.7375 | 0.0280 |
+| Decision Tree | 0.7350 | 0.0327 |
 | Naive Bayes | 0.7263 | 0.0191 |
 
-These scores come from SMOTE-resampled training data. Random Forest and Decision Tree have no fixed random seed in this benchmark, so their scores vary slightly between runs. The three strongest models were then checked on the test set.
+These scores come from SMOTE-resampled training data. The three strongest models were then checked on the test set.
 
 ### 🔎 Top Three on the Test Set (n=154, Macro Average)
 
 | Model | Accuracy | Recall | Precision |
 | :--- | :---: | :---: | :---: |
 | **XGBoost (default)** | **75.97%** | **73%** | **74%** |
-| Random Forest | 74.03% | 73% | 72% |
+| Random Forest | 75.32% | 74% | 73% |
 | K-Nearest Neighbors | 70.13% | 71% | 69% |
 
-Random Forest led in cross-validation, but XGBoost performed better on the test set, so XGBoost was carried into tuning.
+Random Forest led in cross-validation, but XGBoost had higher accuracy and precision on the test set (Random Forest was slightly ahead in macro recall), so XGBoost was carried into tuning.
 
 ### ⚙️ Hyperparameter Tuning
 
