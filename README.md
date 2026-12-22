@@ -142,7 +142,7 @@ Compared with default XGBoost, tuning raised macro recall from 73% to 75%, while
 ## 📷 Screenshots
 
 ### Web Application Interface
-![Diabetes App UI](assets/diabetes_app_ui.png)
+![Diabetes App UI](assets/diabetes_app_ui.png)  
 *Streamlit form for entering patient data and getting an instant prediction.*
 
 ---
