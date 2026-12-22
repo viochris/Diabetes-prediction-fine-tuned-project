@@ -15,7 +15,11 @@ This repository predicts whether a patient is likely to have diabetes from eight
 
 The notebook covers the full pipeline in one place. It runs exploratory data analysis, invalid-zero cleaning, a stratified train and test split, feature scaling, SMOTE oversampling, a 6-model classification benchmark under 5-fold cross-validation, a `GridSearchCV` search over 216 XGBoost configurations optimized for recall, and a final evaluation on the test set. The scaler and tuned model are then saved and reused by the app.
 
-The data is the Pima Indians Diabetes Database, originally from the National Institute of Diabetes and Digestive and Kidney Diseases and shared through the UCI Machine Learning Repository. This project uses the [Kaggle copy by mragpavank](https://www.kaggle.com/datasets/mragpavank/diabetes). The notebook is also published on Kaggle: **[Open the notebook](https://www.kaggle.com/code/viochristian/ml-prediction-diabetic-fine-tune-code)** For a study that replicates a paper's methodology for academic comparison, see the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-paper-replication).
+The dataset used in this project is the **Pima Indians Diabetes Database**, which was originally collected by the National Institute of Diabetes and Digestive and Kidney Diseases and was later shared through the UCI Machine Learning Repository. It contains 768 patient records, each with eight health measurements and one label that shows whether the patient has diabetes. The file used here is the [copy published on Kaggle by mragpavank](https://www.kaggle.com/datasets/mragpavank/diabetes).
+
+If you want to read the code and its results without installing anything, the research notebook is also available online: **[open the notebook on Kaggle](https://www.kaggle.com/code/viochristian/ml-prediction-diabetic-fine-tune-code)**.
+
+There is also a separate project that uses a different approach for academic comparison, in which the methodology of a research paper is reproduced step by step. You can find it in the [Research Replication Repo](https://github.com/viochris/Diabetes-prediction-paper-replication).
 
 > **Note:** This is an educational and portfolio project. It is not a medical device and must not be used for diagnosis or treatment decisions.
 
